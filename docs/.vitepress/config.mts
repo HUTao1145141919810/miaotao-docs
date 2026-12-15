@@ -21,7 +21,6 @@ export default defineConfig({
     '喵子是一款集群管群娱乐、AI 对话角色扮演、米哈游与音游便捷查询于一体的智能化 QQ Bot，基于 TRSS-Yunzai 框架。本站是非官方使用文档，与框架及游戏厂商均无隶属关系。',
 
   cleanUrls: true,
-  lastUpdated: true,
   srcExclude: ['drafts/**', 'README.md'],
 
   head: [
@@ -195,7 +194,6 @@ export default defineConfig({
 
     outline: { level: [2, 3], label: '本页目录' },
     docFooter: { prev: '上一篇', next: '下一篇' },
-    lastUpdated: { text: '最后更新于' },
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '目录',
     darkModeSwitchLabel: '主题',
