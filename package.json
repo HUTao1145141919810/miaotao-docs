@@ -1,0 +1,23 @@
+{
+  "name": "bot-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "QQ Bot 使用与项目文档",
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "volta": {
+    "node": "22.23.3"
+  },
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "dev:lan": "vitepress dev docs --host",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.40"
+  }
+}

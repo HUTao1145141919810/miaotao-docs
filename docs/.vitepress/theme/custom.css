@@ -1,0 +1,800 @@
+/**
+ * 主题覆盖。
+ * 只改颜色：动 :root 和 .dark 里的 --vp-c-brand-* 即可。
+ */
+
+:root {
+  --vp-c-brand-1: #2563eb;
+  --vp-c-brand-2: #1d4ed8;
+  --vp-c-brand-3: #3b82f6;
+  --vp-c-brand-soft: rgba(37, 99, 235, 0.12);
+
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Source Han Sans SC',
+    sans-serif;
+  --vp-font-family-mono: 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* 首页标题：蓝到青，克制一点，不要那种一眼生成的多色渐变 */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(100deg, #2563eb 10%, #06b6d4 90%);
+
+  /* 次要按钮：白底带描边 */
+  --vp-button-alt-bg: #ffffff;
+  --vp-button-alt-text: var(--vp-c-text-1);
+  --vp-button-alt-border: var(--vp-c-divider);
+  --vp-button-alt-hover-bg: #ffffff;
+  --vp-button-alt-hover-text: var(--vp-c-brand-1);
+  --vp-button-alt-hover-border: var(--vp-c-brand-1);
+
+  /* 站标是方形插画，24px 下糊成一团，给到 28px */
+  --vp-nav-logo-height: 28px;
+}
+
+.dark {
+  --vp-c-brand-1: #3b82f6;
+  --vp-c-brand-2: #60a5fa;
+  --vp-c-brand-3: #2563eb;
+  --vp-c-brand-soft: rgba(59, 130, 246, 0.16);
+
+  --vp-button-alt-bg: #16181d;
+  --vp-button-alt-text: var(--vp-c-text-1);
+  --vp-button-alt-border: var(--vp-c-divider);
+  --vp-button-alt-hover-bg: #16181d;
+  --vp-button-alt-hover-text: #ffffff;
+  --vp-button-alt-hover-border: var(--vp-c-brand-2);
+}
+
+/* ---------- 导航栏 ---------- */
+
+/* 搜索框挪到标题右边，菜单仍然贴右 */
+@media (min-width: 768px) {
+  .VPNavBar .content-body {
+    justify-content: flex-start;
+  }
+
+  .VPNavBarSearch {
+    margin-left: 18px;
+  }
+
+  .VPNavBarSearch .DocSearch-Button {
+    width: 210px;
+    height: 34px;
+  }
+
+  .VPNavBarMenu {
+    margin-left: auto;
+  }
+}
+
+/* 768–1024 之间导航项变多，收窄搜索框避免挤出屏幕 */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .VPNavBarSearch .DocSearch-Button {
+    width: 150px;
+  }
+
+  .VPNavBarMenu .VPNavBarMenuLink {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+}
+
+/* 站名不要抢戏 */
+.VPNavBarTitle .title {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 首页 ---------- */
+
+/* page 布局默认有内边距和最大宽度，首页需要铺满 */
+.VPPage {
+  padding: 0 !important;
+}
+
+.VPPage .container {
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* 图上移一个导航高度，让主视觉从视口最顶端开始 */
+  margin-top: calc(-1 * var(--vp-nav-height));
+  padding-top: var(--vp-nav-height);
+  min-height: calc(100vh - 124px);
+  overflow: hidden;
+  background: #fff;
+  isolation: isolate;
+}
+
+/* 导航栏在首页顶部透明，滚动后 VitePress 会移除 .top，自动恢复白底 */
+body:has(.home-hero) header.VPNav .VPNavBar.top {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.52) 42%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+  border-bottom-color: transparent !important;
+}
+
+.dark body:has(.home-hero) header.VPNav .VPNavBar.top {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(27, 27, 31, 0.88) 0%,
+    rgba(27, 27, 31, 0.52) 42%,
+    rgba(27, 27, 31, 0) 100%
+  ) !important;
+}
+
+/* 滚动之后导航栏不要一刀切白：背景色随滚动距离渐入。
+   优先用滚动驱动动画（Chrome 115+），不支持的浏览器退回毛玻璃。 */
+@supports (animation-timeline: scroll()) {
+  body:has(.home-hero) header.VPNav .VPNavBar:not(.top) {
+    /* 兜底：滚动动画没跑起来时退成毛玻璃，不至于裸透 */
+    background-color: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    backdrop-filter: saturate(160%) blur(10px);
+    animation: nav-bg-in linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes nav-bg-in {
+    from {
+      background-color: rgba(255, 255, 255, 0);
+    }
+    to {
+      background-color: rgba(255, 255, 255, 1);
+    }
+  }
+
+  .dark body:has(.home-hero) header.VPNav .VPNavBar:not(.top) {
+    background-color: rgba(27, 27, 31, 0.72);
+    animation-name: nav-bg-in-dark;
+  }
+
+  @keyframes nav-bg-in-dark {
+    from {
+      background-color: rgba(27, 27, 31, 0);
+    }
+    to {
+      background-color: rgba(27, 27, 31, 1);
+    }
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  body:has(.home-hero) header.VPNav .VPNavBar:not(.top) {
+    background-color: rgba(255, 255, 255, 0.72) !important;
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    backdrop-filter: saturate(160%) blur(10px);
+    border-bottom-color: transparent !important;
+  }
+
+  .dark body:has(.home-hero) header.VPNav .VPNavBar:not(.top) {
+    background-color: rgba(27, 27, 31, 0.72) !important;
+  }
+}
+
+/* 图片底部淡出到页面底色，避免硬切 */
+.home-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 200px;
+  background-color: var(--vp-c-bg);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000);
+  mask-image: linear-gradient(to bottom, transparent, #000);
+  pointer-events: none;
+}
+
+.home-hero__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 38% center;
+}
+
+/* 右侧压白，保证文字可读；左侧保持原图 */
+.home-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0.5) 54%,
+    rgba(255, 255, 255, 0.96) 68%,
+    #ffffff 80%
+  );
+}
+
+.home-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 46%);
+  margin-left: auto;
+  padding-right: clamp(24px, 5vw, 80px);
+}
+
+.home-title {
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  background: linear-gradient(100deg, #2563eb 10%, #06b6d4 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.home-desc {
+  margin: 18px 0 0;
+  max-width: 480px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.95;
+  color: var(--vp-c-text-2);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 17px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--vp-c-text-1);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.home-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.home-btn--primary {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #ffffff;
+}
+
+.home-btn--primary:hover {
+  background: var(--vp-c-brand-2);
+  border-color: var(--vp-c-brand-2);
+  color: #ffffff;
+}
+
+/* 深色模式：图片压暗，遮罩换成底色 */
+.dark .home-hero {
+  background: var(--vp-c-bg);
+}
+
+.dark .home-hero__art {
+  filter: brightness(0.62) saturate(0.85);
+}
+
+.dark .home-hero__veil {
+  background: linear-gradient(
+    90deg,
+    rgba(16, 18, 22, 0) 18%,
+    rgba(16, 18, 22, 0.32) 40%,
+    rgba(16, 18, 22, 0.86) 57%,
+    var(--vp-c-bg) 72%
+  );
+}
+
+.dark .home-title {
+  background: linear-gradient(100deg, #60a5fa 10%, #22d3ee 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.dark .home-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--vp-c-divider);
+  color: var(--vp-c-text-1);
+}
+
+.dark .home-btn:hover {
+  border-color: var(--vp-c-brand-2);
+  color: #ffffff;
+}
+
+.dark .home-btn--primary {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+/* 移动端：图在上、文字在下，不做整屏压图 */
+@media (max-width: 860px) {
+  .home-hero {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0;
+    padding-top: 0;
+    min-height: 0;
+  }
+
+  .home-hero::after {
+    display: none;
+  }
+
+  .home-hero__art {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 38vh;
+    min-height: 220px;
+    object-position: 42% 28%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 92%, rgba(0, 0, 0, 0.15) 100%);
+    mask-image: linear-gradient(to bottom, #000 92%, rgba(0, 0, 0, 0.15) 100%);
+  }
+
+  .home-hero__veil {
+    display: none;
+  }
+
+  .home-hero__inner {
+    width: auto;
+    margin: 0;
+    padding: 26px 20px 44px;
+  }
+
+  .home-title {
+    font-size: clamp(30px, 8.5vw, 40px);
+  }
+
+  .home-desc {
+    max-width: none;
+    font-size: 13.5px;
+    line-height: 1.9;
+  }
+
+  .home-actions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .home-btn {
+    flex: 1 1 calc(50% - 5px);
+    height: 42px;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- 首页底部声明 ---------- */
+
+.home-legal {
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+/* 去掉 VitePress 首页默认的 96/128px 底部外边距，避免合规声明到页脚之间空一大块 */
+.VPHome {
+  margin-bottom: 0 !important;
+}
+
+.home-legal__inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 26px 24px 34px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--vp-c-text-3);
+}
+
+.home-legal__inner p {
+  margin: 0 0 5px;
+  line-break: strict;
+}
+
+/* 窄屏下把长句按语义拆行，避免右边缘台阶太深 */
+@media (max-width: 860px) {
+  .home-legal__inner .br-m {
+    display: block;
+  }
+}
+
+.home-legal__inner strong {
+  margin-right: 6px;
+  color: var(--vp-c-text-2);
+  font-weight: 600;
+}
+
+.home-legal__inner .nowrap {
+  white-space: nowrap;
+}
+
+.home-legal__inner a {
+  color: var(--vp-c-text-2);
+  text-decoration: underline;
+  text-decoration-color: var(--vp-c-divider);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.home-legal__inner a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 860px) {
+  .home-legal__inner {
+    padding: 20px 20px 22px;
+  }
+}
+
+/* ---------- 正文 ---------- */
+
+.vp-doc {
+  line-height: 1.8;
+}
+
+.vp-doc h1 {
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h2 {
+  margin-top: 46px;
+  padding-top: 20px;
+  font-size: 21px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+/* 紧跟大标题的第一个 h2 不需要分隔线 */
+.vp-doc h1 + h2 {
+  margin-top: 34px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.vp-doc h3 {
+  margin-top: 32px;
+  font-size: 17px;
+}
+
+.vp-doc h4 {
+  margin-top: 24px;
+  font-size: 15px;
+}
+
+.vp-doc p {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  font-size: 14px;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 8px 13px;
+}
+
+.vp-doc :not(pre) > code {
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 0.88em;
+}
+
+/* 代码块右上角的语言标签在中文文档里多余 */
+.vp-doc div[class*='language-'] > span.lang {
+  display: none;
+}
+
+/* 正文里的灰色斜体，用于「某不能说协议端」这类表述 */
+.muted-italic {
+  color: var(--vp-c-text-3);
+  font-style: italic;
+}
+
+/* 免责声明：灰色小字，不用提示块 */
+.vp-doc p.disclaimer {
+  margin: 22px 0 26px;
+  padding-left: 12px;
+  border-left: 2px solid var(--vp-c-divider);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+  text-wrap: pretty;
+}
+
+.vp-doc p.disclaimer strong {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+/* 步骤列表：数字自己写，不要圆点 */
+.vp-doc ol.steps {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: step;
+}
+
+.vp-doc ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 30px;
+  margin: 10px 0;
+}
+
+.vp-doc ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--vp-c-divider);
+  font-size: 11px;
+  line-height: 19px;
+  text-align: center;
+  color: var(--vp-c-text-3);
+}
+
+/* ---------- 页脚 ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg);
+}
+
+.site-footer__inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 26px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--vp-c-text-3);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer .copy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.site-footer .meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.site-footer .sep {
+  color: var(--vp-c-divider);
+}
+
+.site-footer a {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.site-footer a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 640px) {
+  .site-footer__inner {
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 18px 26px;
+  }
+
+  /* 窄屏下把版权行和许可行拆成多行，避免断在斜杠上 */
+  .site-footer .copy,
+  .site-footer .meta--legal {
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .site-footer .copy .sep,
+  .site-footer .meta--legal .sep {
+    display: none;
+  }
+}
+
+/* 窄屏表格：缩小字号与内边距，长指令允许折行 */
+@media (max-width: 640px) {
+  .vp-doc table {
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .vp-doc table th,
+  .vp-doc table td {
+    padding: 8px 10px;
+    white-space: normal;
+  }
+
+  .vp-doc table code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+/* 折叠指令区：不要卡片墙，做成朴素手风琴 */
+:root .vp-doc details {
+  margin: 0;
+  padding: 14px 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--vp-c-divider);
+  border-radius: 0;
+}
+
+:root .vp-doc details + details {
+  margin-top: 0;
+}
+
+:root .vp-doc details:last-of-type {
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+:root .vp-doc details summary {
+  padding: 0;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  transition: color 0.2s;
+}
+
+:root .vp-doc details summary:hover {
+  color: var(--vp-c-brand-1);
+}
+
+:root .vp-doc details[open] {
+  padding-bottom: 6px;
+}
+
+:root .vp-doc details[open] summary {
+  color: var(--vp-c-brand-1);
+}
+
+:root .vp-doc details .details-content {
+  padding-top: 4px;
+}
+
+/* 被遮住的一段话：黑块，hover 或点一下才露出来 */
+.spoiler {
+  display: inline;
+  padding: 2px 5px;
+  background-color: #111216;
+  color: transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  user-select: none;
+}
+
+.dark .spoiler {
+  background-color: #2f3037;
+}
+
+@media (hover: hover) {
+  .spoiler:hover {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+.spoiler--open {
+  background-color: transparent !important;
+  color: inherit;
+  cursor: auto;
+  user-select: text;
+}
+
+/* 赞助页的收款码 */
+.vp-doc img.sponsor-qr {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 22px 0 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+}
+/* 页面底部的更新时间 */
+.page-updated {
+  margin-top: 40px;
+  color: var(--vp-c-text-3);
+  font-size: 13px;
+}
+
+/* 功能示例截图 */
+.doc-shot {
+  margin: 20px 0 28px;
+}
+
+.doc-shot img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.doc-shot figcaption {
+  max-width: 360px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-3);
+}
+
+@media (max-width: 640px) {
+  .doc-shot img,
+  .doc-shot figcaption {
+    max-width: 100%;
+  }
+}
+
+/* ---------- 站标 ---------- */
+
+/* 站标是方形插画，直接放进导航栏会显得硬。收成小圆角，尺寸与间距微调。 */
+.VPNavBarTitle .logo {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.VPNavBarTitle.has-sidebar .logo {
+  margin-right: 10px;
+}
+
+/* ---------- 底部悬浮播放器 ---------- */
+
+/* 播放器固定在视口左下，滚到底会压住页脚的版权与链接行。
+   给页脚底部留出和播放器等高的净空，滚动到底时它落在空白里，不遮字。
+   1024 以下页脚内容较宽，同样会被压到，一并留空。 */
+@media (max-width: 1024px) {
+  .site-footer__inner {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
