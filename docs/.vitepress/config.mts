@@ -107,7 +107,8 @@ export default defineConfig({
             { text: '崩坏：星穹铁道', link: '/guide/mihoyo/starrail' },
             { text: '绝区零', link: '/guide/mihoyo/zzz' },
             { text: '崩坏3', link: '/guide/mihoyo/bh3' },
-            { text: '崩坏学园2', link: '/guide/mihoyo/bh2' }
+            { text: '崩坏学园2', link: '/guide/mihoyo/bh2' },
+            { text: '星布谷地', link: '/guide/mihoyo/petitplanet' }
           ]
         },
         {
