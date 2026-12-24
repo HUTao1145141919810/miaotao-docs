@@ -120,6 +120,7 @@ export default defineConfig({
             { text: '中二节奏', link: '/guide/rhythm/chuni' },
             { text: 'Phigros（屁股肉）', link: '/guide/rhythm/phigros' },
             { text: 'BanG Dream!（邦多利）', link: '/guide/rhythm/bangdream' },
+            { text: '世界计划', link: '/guide/rhythm/pjsk' },
             { text: '舞立方', link: '/guide/rhythm/wlf' }
           ]
         },

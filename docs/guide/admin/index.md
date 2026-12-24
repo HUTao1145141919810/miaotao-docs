@@ -14,10 +14,10 @@
 
 - [发言榜](/guide/admin/ranking) 日榜、周榜、月榜，还有指令使用排行
 - [群聊总结与词云](/guide/admin/insight) 一段时间里聊了什么，一张词云看得更清楚
-- [成员画像](/guide/admin/members) 用过的昵称、换过的头像，还有各种大王榜
+- [成员画像](/guide/admin/members) 用过的昵称、换过的头像、发言统计与关系网，还有各种大王榜
 
 ::: warning 执行前确认一下
 禁言、踢人、清理长期不发言的成员，执行后都不好回退。目标看准了再发。
 :::
 
-<p class="page-updated">本页最近更新于 2026 年 12 月 13 日</p>
+<p class="page-updated">本页最近更新于 2026 年 12 月 24 日</p>
