@@ -27,7 +27,8 @@
 查分的数据不归我，来自下面这些地方。它们跟喵子没有合作，数字以对方页面为准。
 
 - **落雪查分器**：舞萌、中二节奏的成绩。[lxns.net](https://maimai.lxns.net/)
-- **bestdori、tsugu 公开后端**：邦多利的卡面、活动和谱面
+- **bestdori、tsugu 公开后端**：老邦的卡面、活动和谱面
+- **Tomori 后端、bdon.moe**：新邦的角色、卡面、歌曲和活动数据
 - **PhigrosLibrary**：Phigros 的存档解析。[GitHub](https://github.com/7aGiven/PhigrosLibrary)
 - **米游社、森空岛、库街区、王者营地、Steam**：各家自己的公开接口和资料
 
@@ -43,4 +44,4 @@
 
 [回首页](/) · [使用指南](/guide/) · [关于](/about) · [用户协议](/terms)
 
-<p class="page-updated">本页最近更新于 2026 年 12 月 14 日</p>
+<p class="page-updated">本页最近更新于 2026 年 12 月 28 日</p>
