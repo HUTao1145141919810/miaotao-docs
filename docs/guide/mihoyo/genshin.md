@@ -44,9 +44,12 @@
 
 ### 一直提示"面板服务维护中"
 
-有些人换了 UID 就正常，你这边怎么发都是这句，看着像维护，其实那个搬运面板数据的地方就是抽风。
+有些人的 UID 能正常查面板，你的 UID 怎么更新都是这句时，看着像维护，其实是上游 API 的限制，此时只需要换一种方法就可以了：
 
-碰到这个别一直重试，换一条路：
+<figure class="doc-shot">
+  <a href="/shots/genshin-panel-maintenance.jpg" target="_blank" rel="noopener"><img src="/shots/genshin-panel-maintenance.jpg" alt="#更新面板 提示面板服务维护中" loading="lazy"></a>
+  <figcaption>发 <code>#更新面板</code> 后一直回「面板服务维护中」时的样子。</figcaption>
+</figure>
 
 1. 先发 `#扫码登录`，把米游社账号登上
 2. 再发 `#米游社更新面板`
@@ -379,4 +382,4 @@
 | `#帮助` | 完整帮助图 |
 :::
 
-<p class="page-updated">本页最近更新于 2026 年 12 月 27 日</p>
+<p class="page-updated">本页最近更新于 2026 年 12 月 29 日</p>
