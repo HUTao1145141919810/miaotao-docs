@@ -388,6 +388,67 @@ body:has(.home-hero) header.VPNav .VPNavBar.top {
   }
 }
 
+/* ---------- 首页反馈提示 ---------- */
+
+.home-feedback {
+  background: var(--vp-c-bg);
+}
+
+.home-feedback__inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.home-feedback__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.home-feedback__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.home-feedback__btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.home-feedback__btn:hover {
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .home-feedback__inner {
+    padding: 18px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
 /* ---------- 首页底部声明 ---------- */
 
 .home-legal {

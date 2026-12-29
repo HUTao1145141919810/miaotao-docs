@@ -27,6 +27,16 @@ layout: page
   </div>
 </div>
 
+<section class="home-feedback">
+  <div class="home-feedback__inner">
+    <div>
+      <p class="home-feedback__title">遇到问题，欢迎来说一声</p>
+      <p class="home-feedback__text">功能报错、用不明白，或者觉得哪里不顺手，都可以到交流群反馈。喵子功能多、平时只有喵桃一个人在维护，没人提的话，真的很难知道该先修哪个、优化哪里。</p>
+    </div>
+    <a class="home-feedback__btn" href="/about#加群">加群反馈</a>
+  </div>
+</section>
+
 <section class="home-legal">
   <div class="home-legal__inner">
     <p><strong>非官方项目</strong>本站由个人维护，和 TRSS-Yunzai 框架及其上游项目、腾讯、米哈游等公司都没有隶属或合作关系。</p>
