@@ -5,9 +5,9 @@
 现在有三套：
 
 - [猫娘调教](/guide/largegame/catgirl) 群里养一只猫娘，默认是群主，也可以投票换人
-- [模拟人生](/guide/largegame/sims) 选职业、上班、学技能，钓鱼开网吧当医生都行
+- [模拟人生](/guide/largegame/sims) 从出生、上学、高考、住校到工作、开店、坐公交逛临江，过完一生还能转生开二周目
 - [面包商店](/guide/largegame/bread) 买面包、吃、送人，攒着上排行榜
 
 三套的数据各管各的，互不相通。都能单个群单独玩，A 群养猫娘，B 群开面包店，谁也不影响谁。
 
-<p class="page-updated">本页最近更新于 2026 年 12 月 12 日</p>
+<p class="page-updated">本页最近更新于 2027 年 1 月 1 日</p>
